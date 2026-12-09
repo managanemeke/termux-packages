@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-install_package() {
-  pkg install "$1" -y
+package() {
+  pkg install -y "$1"
 }
 
 packages=(
@@ -11,7 +11,7 @@ packages=(
   wget
 )
 for package in "${packages[@]}"; do
-  install_package "$package"
+  package "$package"
 done
 
 ssl=(
@@ -19,6 +19,6 @@ ssl=(
   openssl-tool
 )
 for package in "${ssl[@]}"; do
-  install_package "$package"
+  package "$package"
 done
 
