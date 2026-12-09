@@ -3,22 +3,24 @@
 package() {
   pkg install -y "$1"
 }
+packages() {
+  local name
+  for name in "$@"; do
+    package "$name"
+  done
+}
 
-packages=(
+general=(
   curl
   git
   openssh
   wget
 )
-for package in "${packages[@]}"; do
-  package "$package"
-done
+packages "${general[@]}"
 
 ssl=(
   openssl
   openssl-tool
 )
-for package in "${ssl[@]}"; do
-  package "$package"
-done
+packages "${ssl[@]}"
 
